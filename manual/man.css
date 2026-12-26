@@ -1,0 +1,77 @@
+:root {
+  --deep-sea: #051a1f;
+}
+
+.page {
+  background-color: var(--deep-sea);
+  backdrop-filter: unset;
+}
+:is(h1,h2,h3) > a {
+  text-decoration: underline dotted;
+}
+h3 {
+  display: flex;
+  align-items: center;
+  align-content: center;
+  font-size: 1.25rem;
+  img {
+    height: 1.5rem;
+    margin-right: 0.5rem;
+  }
+}
+img.icon {
+  height: 1.0rem;
+  margin-bottom: -0.25rem;
+}
+h3 > img, .btn, img.icon {
+  --btn-dark: darkgray;
+  --btn-light: lightgray;
+  --btn-mid: gray;
+  --corner: 8px;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  border: thin solid var(--btn-dark);
+  border-radius: var(--corner);
+  overflow: hidden;
+  font-family: "Atkinson Hyperlegible", sans-serif;
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: black;
+  text-shadow: 0 0 2px white;
+  background: linear-gradient(to bottom, var(--btn-light), 10%, var(--btn-mid), 90%, var(--btn-dark));
+  user-select: none;
+  padding: 0.125rem;
+}
+ul {
+  margin: 0;
+}
+li + li {
+  margin-top: 1rem;
+}
+p {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
+}
+p + p {
+  margin-top: 0rem;
+}
+.code {
+  display: inline-block;
+  padding: 0.125rem;
+  border: thin dotted var(--lake-blue);
+  color: var(--soft-blue);
+  font-family: monospace;
+  border-radius: 8px;
+}
+li.l3 {
+  margin-left: 2rem;
+}
+ul#toc {
+  list-style-type: none;
+  list-style: none;
+
+}

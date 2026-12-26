@@ -5,6 +5,7 @@
   --grass-green: #369247;
   --moss-green: #153b1c;
   --pale-green: #99daa6;
+  --deep-sea: #051a1f;
 }
 
 html, body {
@@ -206,7 +207,10 @@ p + pre.code {
   justify-content: stretch;
   justify-items: stretch;
   grid-gap: 1rem;
-  margin: 2rem 0;
+
+  margin: 0;
+  margin-bottom: 3rem;
+  margin-top: 1rem;
 
   text-align: center;
   font-size: 1.1rem;
@@ -217,5 +221,17 @@ p + pre.code {
     width: calc(100% - 2rem);
     min-width: 0;
   }
+}
+
+.trailer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.manlink {
+  display: block;
+  text-align: center;
 }
 
