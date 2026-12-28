@@ -15,6 +15,7 @@
     <h1 id="hexscrawl-manual">HexScrawl Manual</h1>
 
     <ul id="toc">
+      <li><a href="#register-owner-screen">Register Owner Screen</a>
       <li><a href="#user-interface">User Interface</a>
       <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a>
       <li class="l3"><a href="#general-hotkeys">General Hotkeys</a>
@@ -36,7 +37,19 @@
       <li class="l3"><a href="#markdown-tab">Markdown Tab</a>
       <li class="l3"><a href="#assets-tab">Assets Tab</a>
       <li class="l3"><a href="#about-tab">About Tab</a>
+      <li><a href="#advanced">Advanced</a>
+      <li class="l3"><a href="#remote-access">Remote Access / Server Mode</a>
+      <li class="l3"><a href="#steam-direct">Steam: Directly Executing</a>
     </ul>
+
+    <h2 id="register-owner-screen">
+      <a href="#register-owner-screen">Register Owner Screen</a>
+    </h2>
+    <p>The owner registration screen appears the first time you launch HexScrawl on a machine. The purpose of this screen is to accept the
+    <a href="https://demo.hexscrawl.com/licenses/eula.txt">End User License Agreement</a>
+    and secure the app for <a href="#remote-access">Remote Access</a>.  The EULA is the same one that is shown to Steam users when they install the game.
+
+    <p><strong>Your account data is only stored on your own machine</strong>, in the <span class="code">owner.json</span> file in the <a href="#application-tab">data folder</a>. If you forget your login information, you can reset it by deleting the owner file.
 
     <h2 id="user-interface">
       <a href="#user-interface">User Interface</a>
@@ -219,7 +232,7 @@
       <img src="https://demo.hexscrawl.com/img/icon/gear.svg">
         <a href="#application-tab">Application Tab</a>
     </h3>
-    <p>Shows information about the app version and installation folders.
+    <p>Shows information about the app version and installation folders (the data folder, the web assets folder, and the art assets folder).
     <ul>
       <li><strong>Features.</strong> Toggle beta features and debug tools. Expect beta features to be buggy and unstable, that's why they're in beta! The debugging tools are things that I use to develop the app, and aren't likely to be useful to anyone else.
       <li><strong>Advanced section.</strong> Lets you rebind the port the UI is served at, which is useful if you want to manually set up share links with <a href="https://en.wikipedia.org/wiki/Port_forwarding">port forwarding</a>.
@@ -260,7 +273,42 @@
       <a href="#about-tab">About Tab</a>
     </h3>
     <p>The About Tab shows version information about the app along with developer information, the intellectual property policy, and links to the <a href="https://demo.hexscrawl.com/licenses/eula.txt">End User License Agreement</a>, and the licenses of thirdparty software and fonts included.
+    <h2 id="advanced">
+      <a href="#advanced">Advanced</a>
+    </h2>
 
+    <h3 id="remote-access">
+      <a href="#remote-acess">Remote Access / Server Mode</a>
+    </h3>
+    <p>This is separate from creating <a href="#sharing-tab">sharing links</a>, which almost always "just works" without having to do extra technical stuff.
+    <p>If you leave HexScrawl running on a computer, you can connect to it from other machines by the same network using your <a href="#register-owner-screen">owner login information</a>. To connect from outside your network, you'll need to:
+
+    <ol>
+      <li>Go to Settings  〉 Application  〉 Advanced, and click the "Start" button next to "Local Server Port."
+        <br><em>OR</em><br>
+        Start HexScrawl in server mode from a terminal with the <span class="code">-mode server</span> flag.
+      <li>Open your browser, and navigate to <span class="code">http://HOST-ADDRESS:8333</span>. If you are on the same machine, you can use <span class="code">localhost</span> for the host address.
+      <li>Login with your owner login information.
+    </ol>
+
+    <p>This requires you to be on the same network as the host machine running HexScrawl. To access it from outside the network, you can either set up port forwarding, or use a free mesh vpn like <a href="https://tailscale.com">tailscale</a>.
+
+    <p>If you do set up port forwarding and access HexScrawl from a browser, the generated share links will automatically switch from peer-to-peer WebRTC to direct connections. This is generally faster and more reliable than RTC. HexScrawl does not have HTTPS built in; if you would like to secure your server with HTTPS, I recommend using a free proxy server like <a href="https://caddyserver.com/">caddy</a>.
+
+    <p><strong>Example Caddyfile</strong> for use with tailscale, installed on the machine hosting HexScrawl:
+    <div><pre class="code"># Allows access to HexScrawl at
+# https://my-machine.my-tailnet.ts.net/
+# from any device connected to your tailscale account.
+
+my-machine.my-tailnet.ts.net {
+  reverse_proxy localhost:8333
+}</pre></div>
+
+    <h3 id="steam-direct">
+      <a href="#steam-direct">Steam: Directly Executing</a>
+    </h3>
+    <p>If you have trouble launching HexScrawl on Steam on Linux, you can directly execute the executable instead of going through the steam launcher.
+    <p>On Ubuntu if you installed Steam with the App Center (snap), the HexScrawl binary should be installed at <span class="code">~/snap/steam/common/.local/share/Steam/steamapps/common/HexScrawl/hexscrawl</span>. You can run it from the terminal or by double-clicking the executable. You can also copy the executable anywhere you like (such as onto your desktop); the data files and your maps are stored in the same place no matter where you execute it from (<span class="code">~/.local/share/hexscrawl/</span>).
     <div class="spacer"></div>
     <div class="footer">
       <a href="https://gwenverbsnouns.com/projects">

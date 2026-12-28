@@ -46,7 +46,7 @@ h3 > img, .btn, img.icon {
   user-select: none;
   padding: 0.125rem;
 }
-ul {
+ul, ol {
   margin: 0;
 }
 li + li {

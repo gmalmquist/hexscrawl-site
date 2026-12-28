@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>HexScrawl User Manual</title>
+  <link rel="human-json" href="/human.json">
+  <link rel="stylesheet" type="text/css" href="/font.css">
+  <link rel="stylesheet" type="text/css" href="/main.css">
+  <link rel="stylesheet" type="text/css" href="/manual/man.css">
+</head>
+<body>
+  <div class="page">
+    <a href="/"><img src="/img/HexScrawl-Logo.svg" id="main-logo" alt="Hex Scrawl Logo" title="HexScrawl"/></a>
+    <h1 id="hexscrawl-manual">HexScrawl Manual</h1>
+
+    <ul id="toc">
+      <li><a href="#register-owner-screen">Register Owner Screen</a>
+      <li><a href="#user-interface">User Interface</a>
+      <li><a href="#keyboard-shortcuts">Keyboard Shortcuts</a>
+      <li class="l3"><a href="#general-hotkeys">General Hotkeys</a>
+      <li class="l3"><a href="#filesystem-hotkeys">Filesystem Hotkeys</a>
+      <li class="l3"><a href="#display-toggle-hotkeys">Display Toggle Hotkeys</a>
+      <li><a href="#touch-gestures">Touch Gestures</a>
+      <li><a href="#tools">Tools</a>
+      <li class="l3"><a href="#pointer-tool">Pointer Tool</a>
+      <li class="l3"><a href="#grab-tool">Grab/Pan Tool</a>
+      <li class="l3"><a href="#ruler-tool">Ruler Tool</a>
+      <li class="l3"><a href="#terrain-tool">Terrain Tool</a>
+      <li class="l3"><a href="#trim-tool">Trim Tool</a>
+      <li class="l3"><a href="#marker-tool">Marker Tool</a>
+      <li class="l3"><a href="#region-tool">Region Tool</a>
+      <li><a href="#export-map-dialog">Export Map Dialog</a>
+      <li><a href="#settings">Settings</a>
+      <li class="l3"><a href="#application-tab">Application Tab</a>
+      <li class="l3"><a href="#sharing-tab">Sharing Tab</a>
+      <li class="l3"><a href="#markdown-tab">Markdown Tab</a>
+      <li class="l3"><a href="#assets-tab">Assets Tab</a>
+      <li class="l3"><a href="#about-tab">About Tab</a>
+      <li><a href="#advanced">Advanced</a>
+      <li class="l3"><a href="#remote-access">Remote Access / Server Mode</a>
+      <li class="l3"><a href="#steam-direct">Steam: Directly Executing</a>
+    </ul>
+
+    <h2 id="register-owner-screen">
+      <a href="#register-owner-screen">Register Owner Screen</a>
+    </h2>
+    <p>The owner registration screen appears the first time you launch HexScrawl on a machine. The purpose of this screen is to accept the
+    <a href="https://demo.hexscrawl.com/licenses/eula.txt">End User License Agreement</a>
+    and secure the app for <a href="#remote-access">Remote Access</a>.  The EULA is the same one that is shown to Steam users when they install the game.
+
+    <p><strong>Your account data is only stored on your own machine</strong>, in the <span class="code">owner.json</span> file in the <a href="#application-tab">data folder</a>. If you forget your login information, you can reset it by deleting the owner file.
+
+    <h2 id="user-interface">
+      <a href="#user-interface">User Interface</a>
+    </h2>
+    <img src="/manual/img/ui-labels-vector.svg" title="Labeled Screenshot of the User Interface.">
+
+    <h2 id="keyboard-shortcuts">
+      <a href="#keyboard-shortcuts">Keyboard Shortcuts</a>
+    </h2>
+    <h3 id="general-hotkeys">
+      <a href="#general-hotkeys">General Hotkeys</a>
+    </h3>
+    <ul>
+      <li><strong>Escape</strong>
+        Deselect everything, close all modals (pop-up dialogs), and switch to the Pointer Tool.
+      <li><strong>Spacebar</strong>
+        Holding down the spacebar lets you pan the map with the mouse or touch screen (regardless of what tool is active).
+      <li><strong>CTRL + F <em>or</em> CTRL + K</strong>
+        Search Map. Finds hexes with a matching ID, title, description, or matching markers. If there is only one result, it jumps straight to it. Otherwise it shows a list of results and lets you click to go to the one you want.
+      <li><strong>CTRL + z</strong>
+        Undo last edit action.
+      <li><strong>CTRL + SHIFT + Z</strong>
+        Redo last edit action.
+      <li><strong>0 (zero)</strong>
+        Zoom fit / recenter map.
+    </ul>
+    <h3 id="filesystem-hotkeys">
+      <a href="#filesystem-hotkeys">Filesystem Hotkeys</a>
+    </h3>
+    <ul>
+      <li><strong>CTRL + ,</strong>
+        Open settings.
+      <li><strong>CTRL + n</strong>
+        New map (either blank or randomly generator with perlin noise).
+      <li><strong>CTRL + o</strong>
+        Open map.
+      <li><strong>CTRL + s</strong>
+        Save Map.
+      <li><strong>CTRL + SHIFT + s</strong>
+        Save Map As (new name).
+      <li><strong>CTRL + e</strong>
+        Export Map to an image.
+    </ul>
+    <h3 id="display-toggle-hotkeys">
+      <a href="#display-toggle-hotkeys">Display Toggle Hotkeys</a>
+    </h3>
+    <ul>
+      <li><strong>SHIFT + G</strong>
+        Toggle grid overlay.
+      <li><strong>SHIFT + #</strong>
+        Toggle hex id display.
+      <li><strong>SHIFT + L</strong>
+        Toggle label display.
+      <li><strong>SHIFT + M</strong>
+        Toggle marker display. Note that markers are always shown if the Marker Tool is active.
+      <li><strong>SHIFT + N</strong>
+        Toggle region display. Note that regions are always shown if the Region Tool is active.
+      <li><strong>CTRL + M</strong>
+        Toggle editor sounds.
+    </ul>
+
+    <h2 id="touch-gestures">
+      <a href="#touch-gestures">Touch Gestures</a>
+    </h2>
+    The UI supports two-finger touch to pan the map, and pinch-to-zoom. Note that zooming is restrained based on the map size, and you can only zoom by powers of two (for performance reasons and art crispness).
+
+    <h2 id="tools">
+      <a href="#tools">Tools</a>
+    </h2>
+    Tools for editing the map are in the vertical column on the left.
+
+    <h3 id="pointer-tool"><img src="https://demo.hexscrawl.com/img/icon/pointer.svg">
+      <a href="#pointer-tool">Pointer Tool</a>
+    </h3>
+    <em>Keyboard Shortcut: s or Escape</em>
+    <p>The pointer tool allows you to select hexes, markers, and regions. When a single hex or marker is selected, a tray on the right will open which allows you to edit its label and markdown description.
+
+    <p>You can <strong>select multiple hexes</strong> at once by holding <strong>CTRL</strong> down, by toggling <img class="icon" src="https://demo.hexscrawl.com/img/icon/multiselect.svg"> multiselect mode with the button or by pressing <strong>Tab</strong>, or <strong>double-clicking</strong> on a hex to select all connected hexes of the same terrain type.
+
+    <p>Pressing the <strong>Delete</strong> key on your keyboard will delete all selected hexes and markers.
+
+    <p>Clicking on a region label will select the clicked region and automatically switch to the Region Tool.
+
+    <p>You can <strong>click and drag</strong> selected markers and hexes (even multiple at once). If you drop one hex over another one, they will swap places. If you <strong>hold CTRL</strong> down, it will copy the selection instead of moving it.
+
+    <h3 id="grab-tool"><img src="https://demo.hexscrawl.com/img/icon/pan.svg">
+      <a href="#grab-tool">Grab/Pan Tool</a>
+    </h3>
+    <em>Keyboard Shortcut: p</em>
+    <p>While this tool is active, you can click and drag to pan the map. Note that this functionality is also available while any tool is selected by holding Spacebar down or using two-finger touch gestures.
+    
+    <h3 id="ruler-tool"><img src="https://demo.hexscrawl.com/img/icon/ruler.svg">
+      <a href="#ruler-tool">Ruler Tool</a>
+    </h3>
+    <em>Keyboard Shortcut: k</em>
+    <p>The ruler tool lets you measure distances and travel times. Click on a hex to start measuring, click again on every intermediate hex in the travel path, and double-click to end the path.
+    <p>Clear the path by clicking to start a new one, or by switching to any other tool.
+    <p><strong>Map Distance Units</strong> The inner diameter of a hex (equal to the distance between the centers of two hexes sharing an edge). Defaults to 3-mile hexes (ie. 1 league). You can change this by clicking the leftmost
+      <img class="icon" src="https://demo.hexscrawl.com/img/icon/units.svg"> 
+      icon in the tool ribbon.
+    <p><strong>Map Time Units</strong> Travel time between hexes, defaults to 2 hours (which is the average time it takes a human to walk 1 league). You can change this by clicking the second
+      <img class="icon" src="https://demo.hexscrawl.com/img/icon/units.svg"> 
+      icon in the tool ribbon.
+    <p><strong>Toggle Smart Mode</strong> By default the ruler measures "smart" paths, which automatically route around more difficult terrain and river crossings. You can toggle between smart mode and "as the crow flies" mode with the third button in the tool ribbon
+      <img class="icon" src="https://demo.hexscrawl.com/img/icon/path-mode-toggle.svg">
+      or by pressing <strong>Tab</strong>.
+    <p><strong>Distance Labels Mode</strong> The last button
+      <img class="icon" src="https://demo.hexscrawl.com/img/icon/emanation.svg">
+      Switches from a normal ruler to displaying the distance and travel time to all hexes in concentric rings, centered on the hex you click. The displayed distances follow the same "smart" vs "as the crow flies" mode the normal use of the ruler tool does.
+
+    <h3 id="terrain-tool"><img src="https://demo.hexscrawl.com/img/icon/show-terrain.svg">
+      <a href="#terrain-tool">Terrain Tool</a>
+    </h3>
+    <em>Keyboard Shortcut: t</em>
+    <p>The Terrain Tool lets you create and "paint" hexes with various terrain types. You can change the brush size, raggedness, and selected terrain type in the Terrain tray.
+
+    <p>If you first select multiple hexes with the Pointer Tool, clicking on one of the selected hexes will paint over the whole selection.
+
+    <p>You can toggle <strong>Flood-Fill Mode</strong> by <strong>pressing Tab</strong> or <strong>holding shift</strong>. This Fills in all hexes of the same terrain type connected to the hex you click on.
+
+    <p>You can <strong>hold CTRL</strong> to use a "dropper" to change the current selected terrain type to the terrain of any hex you click on.
+
+    <p>The <strong>Brush Radius</strong> slider sets the <em>radius</em> of the brush size.
+    <p>The <strong>Edge Width</strong> slider is the fraction of the brush which is affected by the ragged edge (this does nothing if the ragged edge is set to 0 or the radius is set to 1).
+    <p>The <strong>Ragged Edge</strong> slider is how "ragged" to make the brush; the higher it is, the more likely that hexes on the edge <em>won't</em> be painted. (This does nothing if the edge width is set to 0 or the radius is set to 1).
+
+    <p>If you want the brush to be as close to a true circle as possible, set the Edge Width to 0.75 and the Ragged Edge to 0.5 (it's just how the math works out). Set both to 0 to just paint giant hexagons of terrain.
+
+    <h3 id="trim-tool"><img src="https://demo.hexscrawl.com/img/icon/trim.svg">
+      <a href="#trim-tool">Trim Tool</a>
+    </h3>
+    <em>Keyboard Shortcut: r</em>
+    <p>The Trim Tool draws rivers, cliffs, and roads along the perimeter of hexes (the "trim"). Click once to place a single piece of trim, click and drag to paint a path of them. Note that trim is drawn on the inside edge of a hex, meaning you can place a piece of trim on each side of every edge if you like. 
+    <p>The tool attempts to avoid self-intersecting and overlapping cliffs and rivers. If you want to force them to overlap, draw smaller paths or individual edges one at a time.
+    <p>Cliffs are always rendered on top of rivers and roads, no matter what order you draw them in. The cliffs are drawn so that they always slope down towards the center of the hex they are placed on.
+    <p>You can <strong>press Tab</strong> to toggle Erase Mode.
+
+    <h3 id="marker-tool"><img src="https://demo.hexscrawl.com/img/icon/point-of-interest.svg">
+      <a href="#marker-tool">Marker Tool</a>
+    </h3>
+    <em>Keyboard Shortcut: m</em>
+    <p>The Marker Tool places markers. It's pretty straightforward.
+    <p>You can <strong>press Tab</strong> to toggle Erase Mode.
+
+    <h3 id="region-tool"><img src="https://demo.hexscrawl.com/img/icon/regions.svg">
+      <a href="#region-tool">Region Tool</a>
+    </h3>
+    <em>Keyboard Shortcut: n</em>
+    <p>The Region Tool lets you paint and add metadata to color-coded regions, grouping many hexes together.
+    <ul>
+      <li>Click and drag on a blank hex to create a new region.
+      <li>Click and drag on a hex inside an existing region to extend it.
+      <li>Click and drag on a region label to remove it.
+      <li>Double-Click on a hex inside a region to expand it to include all connecting hexes of the same terrain type (like flood-fill).
+      <li>You can <strong>press Tab</strong> to toggle Erase Mode.
+    </ul>
+    <p>The Region tray lets you edit the title of a region, add a markdown-formatted description, toggle whether its label is displayed, change the font size of the label, and change the color.
+
+    <h2 id="export-map-dialog">
+      <a href="#export-map-dialog">Export Map Dialog</a>
+    </h2>
+    <p>The map export dialog has a ton of options and toggles. It might look overwhelming, but the default options are typically what you want.
+     
+    <ul>
+      <li><strong>Image Format.</strong> The image format defaults to PNG, but you can also export as a WEBP or a JPEG if you prefer. WEBPs have a smaller filesize but are not universally supported. JPEGs have a smaller filesize and are widely supported, but are lower quality and have compression artifacts.
+      <li><strong>Background Texture.</strong> The background texture defaults to transparent, but you can choose between parchment textures and black and white.
+      <li><strong>Large Images.</strong> The large image rendering mode determines how to handle maps that would be bigger than 4096 x 4096 pixels. Stitch mode will render the map in multiple pieces and "stitch" them together into one big one; this works well but is slow and creates very large files. Downscaling simply shrinks the scale down to fit in a 4096 x 4096 image, which is fast but may make the map hard to read.
+      <p>Note that the stitching option is only available to the app owner (people connecting via shared links only have the downscaled option). This is because the stiching operation has to run on the actual app owner's computer; it's too heavy-weight fro the frontend to handle.
+      <li><strong>Hex Size.</strong> How many pixels tall an individual hex will be in the final render. This defaults to 128, which is the highest possible resolution based on the built in art assets.
+      <li><strong>Margin.</strong> How much to pad out the borders of the map with blank hexes. You might want to increase this if, for example, you have labels running up against the edges of the map.
+      <li><strong>Checkboxes.</strong> The (many) checkboxes toggle what map elements are visible; by default, all elements that are currently visible in the UI will be displayed.
+    </ul>
+
+    <h2 id="settings">
+      <a href="#settings">Settings</a>
+    </h2>
+    <p>The settings menu provides information about the app and offers various controls for toggling features, sharing options, markdown settings, and asset bundles.
+
+    <h3 id="application-tab">
+      <img src="https://demo.hexscrawl.com/img/icon/gear.svg">
+        <a href="#application-tab">Application Tab</a>
+    </h3>
+    <p>Shows information about the app version and installation folders (the data folder, the web assets folder, and the art assets folder).
+    <ul>
+      <li><strong>Features.</strong> Toggle beta features and debug tools. Expect beta features to be buggy and unstable, that's why they're in beta! The debugging tools are things that I use to develop the app, and aren't likely to be useful to anyone else.
+      <li><strong>Advanced section.</strong> Lets you rebind the port the UI is served at, which is useful if you want to manually set up share links with <a href="https://en.wikipedia.org/wiki/Port_forwarding">port forwarding</a>.
+      <p>This is really only for users who already know what that is. It also includes a rudimentary javascript console, but because the whole app is in a web view you'd probably rather just open the normal browser developer console (usually CTRL+SHIFT+I).
+    </ul>
+
+    <h3 id="sharing-tab">
+      <img src="https://demo.hexscrawl.com/img/icon/share.svg">
+      <a href="#sharing-tab">Sharing Tab</a>
+    </h3>
+    <p>This tab lets you share links for other people to view or edit your map from their web browsers. The fields are disabled if the sharing checkbox is not checked.
+    <p>The reset button
+    <img class="icon" src="https://demo.hexscrawl.com/img/icon/refresh.svg">
+    next to each link generates a new link, breaking any links you've already given to people. You should only do this if you suspect that the link has gotten into the hands of people you don't want to have it.
+    <p>Once sharing is enabled, the app automatically checks to see if the links are externally accessible, and warns you if something is wrong. 
+    <p><strong>Troubleshooting.</strong> Most of the time, the sharing links should "just work" by connecting your friends to your own machine through the <a href="https://connect.hexscrawl.com">HexScrawl Connect</a> WebRTC relay. The relay is only used to execute the "handshake," once your friends are connected no actual data goes through our servers.
+    <p><strong>Port Forwarding.</strong> You should <em>not</em> need to set up port-forwarding to use HexScrawl with your friends. But if you have a particularly gnarly router configuration (which might happen if you're on a corporate network, for example), the automatic WebRTC connection might fail. If so, you can manually set up port forwarding in the Advanced section in the Application tab. If you're tech savvy, you may want to do this anyway to provide a faster connection.
+
+    <p><strong>Running your own relay.</strong> If you don't want to use HexScrawl Connect, you can run your own connect server. Executing the HexScrawl binary with the <span class="code">-mode connect</span> flags starts it up in connect server mode on port :8337, and running it with <span class="code">-relay http://localhost:8337</span> configures the app to use it. In practice, you'd need to have an external domain or public-facing IP address and set up port forwarding to :8337, and set the relay server to the external address.
+    <p>At that point you may as well just set up direct port forwarding to the main app instead of bothering with a connect server, but the functionality is there if you want it.
+
+    <h3 id="markdown-tab">
+      <img src="https://demo.hexscrawl.com/img/icon/obscrystal.svg">
+      <a href="#markdown-tab">Markdown Tab</a>
+    </h3>
+    <p>Here you can set the <strong>Base Link URI</strong> used to resolve markdown links, which you can create the descriptions of hex, markers, and regions like <span class="code">[[My Cool Link]]</span>. By default, these are configured to open up notes by the same name in your active <a href="https://obsidian.md/">Obsidian notes</a> vault. <em>HexScrawl</em> has no affiliation with Obsidian, but it's a useful free cross platform note-taking app that many TTRPG-ists use. But you could just as easily change the base URL to connect to an online wiki or similar. Clicking the button 
+    <img class="icon" src="https://demo.hexscrawl.com/img/icon/obscrystal.svg">
+    next to the text field allows you to configure the base uri to connect to a specific Obsidian vault, if you have multiple.
+
+    <h3 id="assets-tab">
+      <img src="https://demo.hexscrawl.com/img/icon/show-terrain.svg">
+      <a href="#assets-tab">Assets Tab</a>
+    </h3>
+    <p>The Assets Tab lets you install or remove third party art asset bundles. You'll have to restart the app for this to take effect.
+
+    <h3 id="about-tab">
+      <img src="https://demo.hexscrawl.com/img/icon/about.svg">
+      <a href="#about-tab">About Tab</a>
+    </h3>
+    <p>The About Tab shows version information about the app along with developer information, the intellectual property policy, and links to the <a href="https://demo.hexscrawl.com/licenses/eula.txt">End User License Agreement</a>, and the licenses of thirdparty software and fonts included.
+    <h2 id="advanced">
+      <a href="#advanced">Advanced</a>
+    </h2>
+
+    <h3 id="remote-access">
+      <a href="#remote-acess">Remote Access / Server Mode</a>
+    </h3>
+    <p>This is separate from creating <a href="#sharing-tab">sharing links</a>, which almost always "just works" without having to do extra technical stuff.
+    <p>If you leave HexScrawl running on a computer, you can connect to it from other machines by the same network using your <a href="#register-owner-screen">owner login information</a>. To connect from outside your network, you'll need to:
+
+    <ol>
+      <li>Go to Settings  〉 Application  〉 Advanced, and click the "Start" button next to "Local Server Port."
+        <br><em>OR</em><br>
+        Start HexScrawl in server mode from a terminal with the <span class="code">-mode server</span> flag.
+      <li>Open your browser, and navigate to <span class="code">http://HOST-ADDRESS:8333</span>. If you are on the same machine, you can use <span class="code">localhost</span> for the host address.
+      <li>Login with your owner login information.
+    </ol>
+
+    <p>This requires you to be on the same network as the host machine running HexScrawl. To access it from outside the network, you can either set up port forwarding, or use a free mesh vpn like <a href="https://tailscale.com">tailscale</a>.
+
+    <p>If you do set up port forwarding and access HexScrawl from a browser, the generated share links will automatically switch from peer-to-peer WebRTC to direct connections. This is generally faster and more reliable than RTC. HexScrawl does not have HTTPS built in; if you would like to secure your server with HTTPS, I recommend using a free proxy server like <a href="https://caddyserver.com/">caddy</a>.
+
+    <p><strong>Example Caddyfile</strong> for use with tailscale, installed on the machine hosting HexScrawl:
+    <div><pre class="code"># Allows access to HexScrawl at
+# https://my-machine.my-tailnet.ts.net/
+# from any device connected to your tailscale account.
+
+my-machine.my-tailnet.ts.net {
+  reverse_proxy localhost:8333
+}</pre></div>
+
+    <h3 id="steam-direct">
+      <a href="#steam-direct">Steam: Directly Executing</a>
+    </h3>
+    <p>If you have trouble launching HexScrawl on Steam on Linux, you can directly execute the executable instead of going through the steam launcher.
+    <p>On Ubuntu if you installed Steam with the App Center (snap), the HexScrawl binary should be installed at <span class="code">~/snap/steam/common/.local/share/Steam/steamapps/common/HexScrawl/hexscrawl</span>. You can run it from the terminal or by double-clicking the executable. You can also copy the executable anywhere you like (such as onto your desktop); the data files and your maps are stored in the same place no matter where you execute it from (<span class="code">~/.local/share/hexscrawl/</span>).
+    <div class="spacer"></div>
+    <div class="footer">
+      <a href="https://gwenverbsnouns.com/projects">
+        <img src="/img/gwenverbsnouns-vector-logo.svg" alt="gwen verbs nouns logo" style="height: 3rem;">
+        <div>Check out my other projects.</div>
+      </a>
+      <a class="ko-fi-link" href='https://ko-fi.com/L3L66DV3L' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://storage.ko-fi.com/cdn/kofi4.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+      <div class="copyright">
+        <p>Fonts licenses: <a href="/font/AtkinsonHyperlegible-OFL.txt">Atkinson Hyperlegible</a> and <a href="/font/CrimsonText-OFL.txt">Crimson Text</a>.
+        <p>
+        © 2026 Gweneth Malmquist, all rights reserved
+      </div>
+    </div>
+  </div>
+</body>
+</html>
